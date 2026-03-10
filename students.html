@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students — AttendMS</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h2>AttendMS</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item" data-page="dashboard.html">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <div class="nav-section-label">Students</div>
+      <a href="students.html" class="nav-item" data-page="students.html">
+        <span class="nav-icon">👥</span> Manage Students
+      </a>
+      <div class="nav-section-label">Attendance</div>
+      <a href="attendance.html" class="nav-item" data-page="attendance.html">
+        <span class="nav-icon">✅</span> Mark Attendance
+      </a>
+      <a href="report.html" class="nav-item" data-page="report.html">
+        <span class="nav-icon">📊</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">Admin</div>
+          <div class="user-role" id="sidebarUserRole">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="hamburger" onclick="toggleSidebar()">☰</span>
+        <div class="header-left">
+          <h1>Student Management</h1>
+          <p>Add, edit and remove students</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="date-badge" id="dateBadge">Loading...</div>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">All Students</h2>
+          <p class="section-sub" id="studentCount">0 students</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('addStudentModal')">
+          ➕ Add Student
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>#</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+
+<!-- ===== ADD STUDENT MODAL ===== -->
+<div class="modal-overlay" id="addStudentModal">
+  <div class="modal">
+    <h2 class="modal-title">➕ Add New Student</h2>
+    <form id="addStudentForm">
+      <div class="form-group">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" placeholder="e.g. S006" required/>
+      </div>
+      <div class="form-group">
+        <label for="studentName">Full Name</label>
+        <input type="text" id="studentName" placeholder="e.g. John Smith" required/>
+      </div>
+      <div class="form-group">
+        <label for="studentDept">Department</label>
+        <input type="text" id="studentDept" placeholder="e.g. Computer Science" required/>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('addStudentModal')">Cancel</button>
+        <button type="submit" class="btn btn-success">✅ Add Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== EDIT STUDENT MODAL ===== -->
+<div class="modal-overlay" id="editStudentModal">
+  <div class="modal">
+    <h2 class="modal-title">✏️ Edit Student</h2>
+    <form id="editStudentForm">
+      <input type="hidden" id="editOriginalId"/>
+      <div class="form-group">
+        <label>Student ID</label>
+        <input type="text" id="editStudentIdDisplay" disabled style="opacity:0.5;cursor:not-allowed"/>
+      </div>
+      <div class="form-group">
+        <label for="editStudentName">Full Name</label>
+        <input type="text" id="editStudentName" required/>
+      </div>
+      <div class="form-group">
+        <label for="editStudentDept">Department</label>
+        <input type="text" id="editStudentDept" required/>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('editStudentModal')">Cancel</button>
+        <button type="submit" class="btn btn-success">💾 Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  initStudentsPage();
+</script>
+</body>
+</html>

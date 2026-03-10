@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Attendance — AttendMS</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h2>AttendMS</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item" data-page="dashboard.html">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <div class="nav-section-label">Students</div>
+      <a href="students.html" class="nav-item" data-page="students.html">
+        <span class="nav-icon">👥</span> Manage Students
+      </a>
+      <div class="nav-section-label">Attendance</div>
+      <a href="attendance.html" class="nav-item" data-page="attendance.html">
+        <span class="nav-icon">✅</span> Mark Attendance
+      </a>
+      <a href="report.html" class="nav-item" data-page="report.html">
+        <span class="nav-icon">📊</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">Admin</div>
+          <div class="user-role" id="sidebarUserRole">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="hamburger" onclick="toggleSidebar()">☰</span>
+        <div class="header-left">
+          <h1>Mark Attendance</h1>
+          <p>Record daily student attendance</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="date-badge" id="dateBadge">Loading...</div>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Controls -->
+      <div class="card mb-4">
+        <div class="card-body" style="padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+            <div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;font-weight:600;letter-spacing:0.05em">Select Date</div>
+              <input type="date" id="attendanceDate" class="attendance-date-input"/>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-success btn-sm" onclick="markAllPresent()">✅ Mark All Present</button>
+              <button class="btn btn-danger btn-sm" onclick="markAllAbsent()">❌ Mark All Absent</button>
+              <button class="btn btn-primary btn-sm" onclick="saveAttendanceForDay()">💾 Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Attendance Sheet</div>
+            <div class="card-subtitle" id="attendanceDateDisplay">Loading date...</div>
+          </div>
+          <a href="report.html" class="btn btn-secondary btn-sm">📊 View Report →</a>
+        </div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+              <tr><td colspan="4"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Help note -->
+      <div style="margin-top:16px;padding:14px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;color:var(--text-secondary)">
+        💡 <strong style="color:var(--text-primary)">Tip:</strong> Changes are saved automatically as you select each student's status. Use the date picker to view or edit attendance for past dates.
+      </div>
+
+    </main>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  initAttendancePage();
+</script>
+</body>
+</html>

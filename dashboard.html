@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — AttendMS</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h2>AttendMS</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <a href="dashboard.html" class="nav-item" data-page="dashboard.html">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+
+      <div class="nav-section-label">Students</div>
+
+      <a href="students.html" class="nav-item" data-page="students.html">
+        <span class="nav-icon">👥</span> Manage Students
+      </a>
+
+      <div class="nav-section-label">Attendance</div>
+
+      <a href="attendance.html" class="nav-item" data-page="attendance.html">
+        <span class="nav-icon">✅</span> Mark Attendance
+      </a>
+      <a href="report.html" class="nav-item" data-page="report.html">
+        <span class="nav-icon">📊</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">Admin</div>
+          <div class="user-role" id="sidebarUserRole">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <!-- Header -->
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="hamburger" onclick="toggleSidebar()">☰</span>
+        <div class="header-left">
+          <h1>Dashboard</h1>
+          <p>Overview of today's attendance</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="date-badge" id="dateBadge">Loading...</div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card purple">
+          <span class="stat-icon">🎓</span>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-icon">✅</span>
+          <div class="stat-value" id="statPresent">0</div>
+          <div class="stat-label">Present Today</div>
+        </div>
+        <div class="stat-card red">
+          <span class="stat-icon">❌</span>
+          <div class="stat-value" id="statAbsent">0</div>
+          <div class="stat-label">Absent Today</div>
+        </div>
+        <div class="stat-card yellow">
+          <span class="stat-icon">⏳</span>
+          <div class="stat-value" id="statNotMarked">0</div>
+          <div class="stat-label">Not Marked</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Quick Actions</div>
+            <div class="card-subtitle">Shortcuts to common tasks</div>
+          </div>
+        </div>
+        <div class="card-body" style="padding:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="attendance.html" class="btn btn-primary btn-sm">✅ Mark Today's Attendance</a>
+          <a href="students.html" class="btn btn-secondary btn-sm">➕ Add New Student</a>
+          <a href="report.html" class="btn btn-secondary btn-sm">📊 View Reports</a>
+        </div>
+      </div>
+
+      <!-- Recent Activity Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Today's Attendance Snapshot</div>
+            <div class="card-subtitle">First 8 students with today's status</div>
+          </div>
+          <a href="attendance.html" class="btn btn-secondary btn-sm">View All →</a>
+        </div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Status Today</th>
+              </tr>
+            </thead>
+            <tbody id="recentActivityBody">
+              <tr><td colspan="4"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- end main-content -->
+
+</div><!-- end layout -->
+
+<script src="script.js"></script>
+<script>
+  initDashboard();
+</script>
+</body>
+</html>

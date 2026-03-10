@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance Report — AttendMS</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h2>AttendMS</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item" data-page="dashboard.html">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <div class="nav-section-label">Students</div>
+      <a href="students.html" class="nav-item" data-page="students.html">
+        <span class="nav-icon">👥</span> Manage Students
+      </a>
+      <div class="nav-section-label">Attendance</div>
+      <a href="attendance.html" class="nav-item" data-page="attendance.html">
+        <span class="nav-icon">✅</span> Mark Attendance
+      </a>
+      <a href="report.html" class="nav-item" data-page="report.html">
+        <span class="nav-icon">📊</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <div class="user-name" id="sidebarUserName">Admin</div>
+          <div class="user-role" id="sidebarUserRole">Administrator</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <header class="header">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="hamburger" onclick="toggleSidebar()">☰</span>
+        <div class="header-left">
+          <h1>Attendance Reports</h1>
+          <p>Filter and view attendance records</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="date-badge" id="dateBadge">Loading...</div>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Filters -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">🔍 Filter Records</div>
+        </div>
+        <div class="card-body" style="padding:20px">
+          <div class="report-filters">
+            <div class="form-group">
+              <label for="filterDate">Date</label>
+              <input type="date" id="filterDate" class="attendance-date-input" oninput="renderReport()"/>
+            </div>
+            <div class="form-group">
+              <label for="filterStudent">Student</label>
+              <select id="filterStudent" onchange="renderReport()" style="min-width:200px">
+                <option value="">All Students</option>
+              </select>
+            </div>
+            <div style="padding-top:4px">
+              <button class="btn btn-secondary btn-sm" onclick="clearFilters()">✖ Clear Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="report-summary">
+        <div class="summary-item">
+          <div class="summary-val" id="reportTotalRecords" style="color:var(--accent-light)">0</div>
+          <div class="summary-lbl">Total Records</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-val" id="reportPresent" style="color:var(--success)">0</div>
+          <div class="summary-lbl">Present</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-val" id="reportAbsent" style="color:var(--danger)">0</div>
+          <div class="summary-lbl">Absent</div>
+        </div>
+      </div>
+
+      <!-- Report Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Attendance Records</div>
+            <div class="card-subtitle">Showing filtered results</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨 Print</button>
+        </div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody">
+              <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  initReportPage();
+
+  function clearFilters() {
+    document.getElementById('filterDate').value = '';
+    document.getElementById('filterStudent').value = '';
+    renderReport();
+  }
+</script>
+</body>
+</html>
